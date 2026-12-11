@@ -1,23 +1,25 @@
-# X26 Style for X85 PRO
+# X26 Style for Android
 
-An Android launcher-style home screen plus an iOS-inspired messaging conversation preview. This is a visual launcher/mockup; it does not replace the operating system, modify the lock screen, intercept notifications, or send SMS/iMessage.
+An iOS-inspired home-screen launcher and Messages-style conversation preview for Android. Designed for broad compatibility, including Android 11. It is a visual launcher/mockup; it does not replace Android itself, provide real iMessage, or send SMS.
 
-## Target based on supplied bug report
-- Android 11
-- `armeabi-v7a` (32-bit ARM)
-- 720 x 1612 display, 60 Hz
-- 3,871,288 kB MemTotal reported by the bug report
-- Model X85 PRO; manufacturer Premio
+## Build the APK
 
-## Build
-Open this folder in Android Studio (Giraffe or newer), allow Gradle sync, then choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**. The resulting APK will be under `app/build/outputs/apk/debug/`.
+The project uses Android Gradle Plugin 8.2.2, Gradle 8.2.1, JDK 17, and Android SDK 34. Minimum Android version is API 23; target API is 28.
 
-The project targets API 28 for broad Android 11 compatibility and uses minSdk 23. Android Gradle Plugin 8.2.2 requires a compatible JDK (17) and Android SDK platform 34.
+### Automatic build (recommended)
+1. Open the repository on GitHub.
+2. Select **Actions**.
+3. Select **Build X26 Style APK**.
+4. Press **Run workflow** and confirm.
+5. When the run completes successfully, open it and download the **X26-Style-debug-apk** artifact.
+6. Extract `app-debug.apk` and install it on your Android phone. You may need to allow installation from your browser or file manager.
 
-## Install / set as Home
-Install the debug APK, then choose **Settings > Apps > Default apps > Home app** and select **X26 Style**. Menu wording varies by device. To return, select the phone's original launcher in the same setting.
+A push to the main or master branch also starts a build automatically.
 
-Messages are sample conversation previews only. No contacts, SMS permissions, call logs, or network access are requested.
+### Build with Android Studio
+Open the repository as a project, allow Gradle sync, then choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**. The APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Build APK automatically with GitHub Actions
-A workflow is included at `.github/workflows/build-apk.yml`. Push this project to a GitHub repository, then open **Actions > Build X26 Style APK > Run workflow**. When the run finishes, open the run's **Artifacts** section and download `X26-Style-debug-apk`. Extract `app-debug.apk` and install it on the phone. The workflow builds a debug APK; it is not a Play Store release-signed package.
+## Set as your home screen
+After installing, open Android **Settings > Apps > Default apps > Home app** and select **X26 Style**. The exact menu wording can vary by phone. You can switch back to your original launcher from the same menu.
+
+The conversation area contains sample messages only. The app does not request contacts, SMS, call-log, or network permissions.
